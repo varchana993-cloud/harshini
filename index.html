@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Harshini</title>
+
+<style>
+
+body{
+margin:0;
+font-family: "Segoe UI", sans-serif;
+background: linear-gradient(135deg,#e6ccff,#d8b4ff,#f3e8ff);
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+}
+
+.page{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+transition:0.8s;
+}
+
+.hidden{
+opacity:0;
+pointer-events:none;
+}
+
+h1{
+font-size:48px;
+color:#4b2c5e;
+margin-bottom:30px;
+}
+
+button{
+background:#b57edc;
+color:white;
+border:none;
+padding:14px 28px;
+font-size:18px;
+border-radius:25px;
+cursor:pointer;
+box-shadow:0 6px 20px rgba(0,0,0,0.2);
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+background:#a35bd6;
+}
+
+#letter{
+max-width:650px;
+font-size:20px;
+line-height:1.6;
+color:#3e2a4d;
+border-right:3px solid;
+white-space:pre-line;
+padding:20px;
+}
+
+#finalMessage{
+font-size:26px;
+color:#4b2c5e;
+max-width:500px;
+}
+
+.sparkle{
+position:absolute;
+width:6px;
+height:6px;
+background:white;
+border-radius:50%;
+animation:float 6s linear infinite;
+opacity:0.7;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-10vh);}
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+
+<div class="page" id="page1">
+
+<h1>Hi Harshini</h1>
+
+<button onclick="start()">Please Click Here</button>
+
+</div>
+
+
+<!-- PAGE 2 -->
+
+<div class="page hidden" id="page2">
+
+<div id="letter"></div>
+
+<br><br>
+
+<button onclick="nextPage()">Next</button>
+
+</div>
+
+
+<!-- PAGE 3 -->
+
+<div class="page hidden" id="page3">
+
+<div id="finalMessage">
+you are more than my friend atp, you have become family.<br><br>
+Cheers to us and a lot more chocodips
+</div>
+
+</div>
+
+
+<script>
+
+const text = `Hi harshini,
+I wanted to show you my skills in website building through this gesture ( and little bit i will pour my heart here).
+I love you so much and thankyou for being the strongest pillar of support i could have ever asked for. I never knew i could still find such goood friendships when i came to college .. until i met you and now i know even through the shittiest days i have someone whose presence can make anything easier.
+I am really sorrry for how things turned out lately, it was little stupid how i tried to balance.
+NO ONE CAN EVER BE THE 'YOU' TO 'ME'. 
+Love, YOUR ELEMELON`;
+
+let i=0;
+
+function start(){
+
+document.getElementById("page1").classList.add("hidden")
+document.getElementById("page2").classList.remove("hidden")
+
+document.getElementById("music").play()
+
+typeWriter()
+
+}
+
+function typeWriter(){
+
+if(i < text.length){
+
+document.getElementById("letter").innerHTML += text.charAt(i)
+
+i++
+
+setTimeout(typeWriter,40)
+
+}
+
+}
+
+function nextPage(){
+
+document.getElementById("page2").classList.add("hidden")
+document.getElementById("page3").classList.remove("hidden")
+
+}
+
+function createSparkle(){
+
+let sparkle=document.createElement("div")
+sparkle.classList.add("sparkle")
+
+sparkle.style.left=Math.random()*100+"vw"
+sparkle.style.animationDuration=(Math.random()*3+3)+"s"
+
+document.body.appendChild(sparkle)
+
+setTimeout(()=>{sparkle.remove()},6000)
+
+}
+
+setInterval(createSparkle,300)
+
+</script>
+
+</body>
+</html>
